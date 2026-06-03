@@ -40,5 +40,17 @@ export async function generateHooks(formState: FormState): Promise<HookData[]> {
     throw new Error('PARSE_ERROR')
   }
 
+  const isValidHook = (h: unknown): h is HookData =>
+    typeof h === 'object' &&
+    h !== null &&
+    typeof (h as HookData).text === 'string' &&
+    Array.isArray((h as HookData).styleTags) &&
+    typeof (h as HookData).clickScore === 'number' &&
+    typeof (h as HookData).reason === 'string'
+
+  if (!parsed.hooks.every(isValidHook)) {
+    throw new Error('PARSE_ERROR')
+  }
+
   return parsed.hooks
 }

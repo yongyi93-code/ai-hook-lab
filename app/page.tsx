@@ -135,7 +135,9 @@ export default function Home() {
         {/* Error banner */}
         {error && (
           <div className="bg-red-50 border border-red-100 rounded-2xl p-4 flex gap-3">
-            <span className="text-xl shrink-0">🔑</span>
+            <span className="text-xl shrink-0">
+              {error === 'MISSING_API_KEY' ? '🔑' : error === 'RATE_LIMITED' ? '⏳' : '⚠️'}
+            </span>
             <div>
               <p className="text-sm font-semibold text-red-700 mb-1">生成失败</p>
               <p className="text-xs text-red-600 leading-relaxed">
